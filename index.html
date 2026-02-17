@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contractor Quote Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Contractor Quote Generator</h1>
+            <p>Create professional quotes for your clients</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Company Information -->
+            <section class="section">
+                <h2>Company Information</h2>
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" placeholder="Your Company Name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactName">Contact Name</label>
+                        <input type="text" id="contactName" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" placeholder="(555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="contact@company.com">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Client Information -->
+            <section class="section">
+                <h2>Client Information</h2>
+                <div class="form-group">
+                    <label for="clientName">Client Name</label>
+                    <input type="text" id="clientName" placeholder="Client Name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientAddress">Address</label>
+                        <input type="text" id="clientAddress" placeholder="123 Main St">
+                    </div>
+                    <div class="form-group">
+                        <label for="quoteDate">Quote Date</label>
+                        <input type="date" id="quoteDate">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Items Section -->
+            <section class="section">
+                <h2>Quote Items</h2>
+                <div class="add-item-form">
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label for="itemDescription">Description</label>
+                            <input type="text" id="itemDescription" placeholder="Labor, materials, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemQuantity">Quantity</label>
+                            <input type="number" id="itemQuantity" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemPrice">Unit Price ($)</label>
+                            <input type="number" id="itemPrice" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button type="button" id="addItemBtn" class="btn btn-primary">Add Item</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="items-table">
+                    <table id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <!-- Items will be added here dynamically -->
+                        </tbody>
+                    </table>
+                    <div id="emptyMessage" class="empty-message">No items added yet. Add your first item above.</div>
+                </div>
+
+                <div class="totals-section">
+                    <div class="total-row">
+                        <span class="total-label">Subtotal:</span>
+                        <span class="total-value" id="subtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <div class="tax-input-group">
+                            <span class="total-label">Tax Rate (%):</span>
+                            <input type="number" id="taxRate" min="0" max="100" step="0.1" value="0" class="tax-input">
+                        </div>
+                        <span class="total-value" id="taxAmount">$0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span class="total-label">Total:</span>
+                        <span class="total-value" id="grandTotal">$0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Section -->
+            <section class="section">
+                <h2>Additional Notes</h2>
+                <div class="form-group">
+                    <textarea id="notes" rows="4" placeholder="Terms, conditions, or any additional information..."></textarea>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="button" id="previewBtn" class="btn btn-secondary">Preview Quote</button>
+                <button type="button" id="printBtn" class="btn btn-primary">Generate Quote (Print/PDF)</button>
+                <button type="button" id="clearBtn" class="btn btn-danger">Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="quotePreview" class="quote-preview">
+                <!-- Preview content will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
